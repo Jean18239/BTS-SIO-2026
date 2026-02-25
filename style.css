@@ -1,0 +1,20 @@
+#reponse {
+  white-space: pre-line;
+}
+
+.contact-container {
+  text-align: left;
+  /* aligne tout le contenu à gauche */
+  margin: 20px;
+}
+
+.contact-image {
+  width: 50px;
+  /* taille réduite de l'image */
+  height: auto;
+  /* conserve les proportions */
+  display: block;
+  /* force l'image à être sur une nouvelle ligne */
+  margin-top: 10px;
+  /* espace entre le texte et l'image */
+}

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Renseignez-vous - BTS SIO</title>
+  <style>
+    body {
+      font-family: Calibri, Arial, sans-serif;
+      font-size: 12pt;
+      background-color: #f4f6f8;
+      padding: 30px;
+    }
+
+    section {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    textarea {
+      width: 100%;
+      height: 80px;
+      font-family: Calibri;
+      font-size: 12pt;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background-color: #1e88e5;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .reponse {
+      margin-top: 15px;
+      background-color: #e3f2fd;
+      padding: 15px;
+      border-radius: 5px;
+    }
+
+    .questions-ia {
+      font-weight: normal;
+    }
+
+    .titre-ia {
+      font-family: Calibri, sans-serif;
+      font-size: 22px;
+      font-weight: normal;
+      /* si tu ne veux pas de gras */
+    }
+
+    .titre-principal {
+      font-family: Calibri, sans-serif;
+      font-size: 26px;
+      font-weight: bold;
+      /* ou normal selon ton besoin */
+    }
+
+    .video-container {
+      display: flex;
+      justify-content: center;
+      margin: 30px 0;
+    }
+
+    .video-container iframe {
+      width: 560px;
+      height: 315px;
+    }
+
+    .video-responsive {
+      position: relative;
+      padding-bottom: 56.25%;
+      /* 16:9 */
+      height: 0;
+      overflow: hidden;
+    }
+
+    .video-responsive iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .lien-youtube {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .lien-youtube a {
+      font-size: 18px;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+
+  <section>
+    <h2 class="titre-principal">Posez votre question à notre IA 🤖</h2>
+    <p class="questions-ia">Les questions sont basées sur la différence entre SLAM et SISR ; sur l'option SLAM ; sur
+      l'option SISR ; les débouchés ; les porsuites d'études ; l'arternance, le stage, la durée, la difficulté / niveau
+      ; la programmation ; les réseaux et serveurs ; la sécurité et le salaire.</p>
+
+    <textarea id="question" placeholder="Exemple : Quelle est la différence entre SLAM et SISR ?"></textarea>
+    <br>
+    <button onclick="repondre()">Envoyer la question</button>
+
+    <div id="reponse" class="reponse" style="display:none;"></div>
+  </section>
+
+  <script>
+    function repondre() {
+      const question = document.getElementById("question").value.toLowerCase();
+      const reponseDiv = document.getElementById("reponse");
+
+      let reponse =
+        "Je ne suis pas sûr d’avoir compris votre question. " +
+        "Vous pouvez poser une question sur le BTS SIO, les options SLAM ou SISR, " +
+        "l’alternance, les débouchés ou les études.";
+
+      /* 🔹 Différence SLAM / SISR (réponse détaillée) */
+      if (
+        question.includes("différence") &&
+        question.includes("slam") &&
+        question.includes("sisr")
+      ) {
+        reponse =
+          "La différence entre SLAM et SISR est la suivante :\n\n" +
+          "SLAM (Solutions Logicielles et Applications Métiers) est une option orientée vers " +
+          "le développement d’applications, la programmation, le web et la gestion des bases de données.\n\n" +
+          "SISR (Solutions d’Infrastructure, Systèmes et Réseaux) est une option orientée vers " +
+          "l’administration des systèmes informatiques, des réseaux, la cybersécurité et le support technique.";
+      }
+
+      /* 🔹 SLAM */
+      else if (question.includes("slam")) {
+        reponse =
+          "L’option SLAM est orientée vers le développement d’applications, la programmation, " +
+          "le web et la gestion des bases de données.";
+      }
+
+      /* 🔹 SISR */
+      else if (question.includes("sisr")) {
+        reponse =
+          "L’option SISR est centrée sur l’administration des systèmes et réseaux, " +
+          "la sécurité informatique et l’assistance aux utilisateurs.";
+      }
+
+      /* 🔹 Débouchés */
+      else if (question.includes("débou") || question.includes("métier") || question.includes("travail")) {
+        reponse =
+          "Après un BTS SIO, il est possible de travailler comme technicien informatique, " +
+          "développeur d’applications, administrateur systèmes et réseaux ou technicien support.";
+      }
+
+      /* 🔹 Poursuite d’études */
+      else if (question.includes("étude") || question.includes("poursuite")) {
+        reponse =
+          "Après le BTS SIO, vous pouvez poursuivre en licence professionnelle, bachelor informatique " +
+          "ou école spécialisée.";
+      }
+
+      /* 🔹 Alternance */
+      else if (question.includes("alternance")) {
+        reponse =
+          "Le BTS SIO peut être suivi en alternance, ce qui permet d’acquérir une expérience " +
+          "professionnelle tout en étudiant.";
+      }
+
+      /* 🔹 Stage */
+      else if (question.includes("stage")) {
+        reponse =
+          "Le BTS SIO comprend des stages en entreprise permettant de mettre en pratique " +
+          "les compétences acquises en cours.";
+      }
+
+      /* 🔹 Durée */
+      else if (question.includes("durée")) {
+        reponse =
+          "Le BTS SIO se déroule sur une durée de deux ans après l’obtention du baccalauréat.";
+      }
+
+      /* 🔹 Difficulté / niveau */
+      else if (question.includes("difficile") || question.includes("niveau")) {
+        reponse =
+          "Le BTS SIO demande de la rigueur, de la logique et de la motivation, " +
+          "mais il est accessible à tout élève intéressé par l’informatique.";
+      }
+
+      /* 🔹 Programmation */
+      else if (question.includes("langage") || question.includes("programmation")) {
+        reponse =
+          "En option SLAM, les étudiants apprennent des langages comme HTML, CSS, JavaScript, " +
+          "PHP, SQL et parfois Java ou Python.";
+      }
+
+      /* 🔹 Réseaux / serveurs */
+      else if (question.includes("réseau") || question.includes("serveur")) {
+        reponse =
+          "En option SISR, les étudiants travaillent sur les réseaux, les serveurs, " +
+          "la virtualisation et la sécurité informatique.";
+      }
+
+      /* 🔹 Sécurité */
+      else if (question.includes("sécurité")) {
+        reponse =
+          "La sécurité informatique est principalement étudiée en option SISR, " +
+          "avec la protection des réseaux et des données.";
+      }
+
+      /* 🔹 Salaire */
+      else if (question.includes("salaire")) {
+        reponse =
+          "Le salaire dépend du métier et de l’expérience, mais un débutant peut " +
+          "commencer en moyenne entre 1 800 € et 2 200 € brut par mois.";
+      }
+
+      reponseDiv.style.display = "block";
+      reponseDiv.innerText = reponse;
+    }
+  </script>
+
+  <h2>Voici une vidéo de présentation du BTS SIO :</h2>
+  <div class="lien-youtube">
+    <a href="https://www.youtube.com/watch?v=him8CJ50moY" target="_blank">
+      ▶️ Regarder la vidéo sur YouTube
+    </a>
+  </div>
+
+</body>
+
+</html>
